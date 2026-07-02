@@ -10,14 +10,26 @@ import {
   Sparkles,
   Network,
   Brain,
+  Puzzle,
+  HeartPulse,
+  MapPin,
+  Repeat,
   type LucideIcon,
 } from "lucide-react"
+import supportedLivingImg from "@/assets/supported living.jpg"
+import complexMentalHealthImg from "@/assets/complex mental health.jpg"
+import whoWeHelpImg from "@/assets/who we help.jpg"
+import referralsImg from "@/assets/refferals.jpg"
+import mainImg from "@/assets/new/main.jpeg"
+import homeCareImg from "@/assets/new/homecare.jpeg"
+import outreachImg from "@/assets/new/outreach.jpeg"
 
 export const CONTACT = {
   phone: "01234 638991",
   phoneHref: "tel:01234638991",
   phone2: "01234 339478",
   phone2Href: "tel:01234339478",
+  phonesDisplay: "01234 638991 / 339478",
   hours: "Mon - Fri: 9am - 5pm",
   email: "admin@gellacareservices.net",
   emailHref: "mailto:admin@gellacareservices.net",
@@ -78,27 +90,27 @@ export const NAV: NavItem[] = [
     children: [
       {
         label: "Mental Health Conditions",
-        href: "/who-we-support#mental-health-conditions",
+        href: "/who-we-support/mental-health-conditions",
         description: "Recovery-focused support for a range of needs.",
       },
       {
         label: "Learning Disabilities",
-        href: "/who-we-support#learning-disabilities",
+        href: "/who-we-support/learning-disabilities",
         description: "Building independence and daily living skills.",
       },
       {
         label: "Autism",
-        href: "/who-we-support#autism",
+        href: "/who-we-support/autism",
         description: "Understanding, structured support for each person.",
       },
       {
         label: "Dual Diagnosis",
-        href: "/who-we-support#dual-diagnosis",
+        href: "/who-we-support/dual-diagnosis",
         description: "Coordinated support for co-occurring needs.",
       },
       {
         label: "Complex Behaviours",
-        href: "/who-we-support#complex-behaviours",
+        href: "/who-we-support/complex-behaviours",
         description: "Positive behaviour support, safely delivered.",
       },
     ],
@@ -129,8 +141,7 @@ export const SERVICES: Service[] = [
       "Safe, comfortable homes with tailored support to help people live independently.",
     icon: Home,
     color: "green",
-    image:
-      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80",
+    image: supportedLivingImg,
     bullets: [
       "24-hour or planned support",
       "Medication support & monitoring",
@@ -179,8 +190,7 @@ export const SERVICES: Service[] = [
     short: "Domiciliary care and support in the comfort of your own home.",
     icon: HeartHandshake,
     color: "navy",
-    image:
-      "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=900&q=80",
+    image: homeCareImg,
     bullets: [
       "Personal care",
       "Medication support",
@@ -229,8 +239,7 @@ export const SERVICES: Service[] = [
       "Flexible community-based support to help people stay connected and well.",
     icon: Users,
     color: "purple",
-    image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80",
+    image: outreachImg,
     bullets: [
       "Community access",
       "Appointment support",
@@ -271,6 +280,118 @@ export const SERVICES: Service[] = [
           "Spotting early warning signs and putting plans in place to stay safe.",
       },
     ],
+  },
+]
+
+export type SupportArea = {
+  slug: string
+  title: string
+  summary: string
+  description: string
+  group: "who-we-support" | "home-care"
+  icon: LucideIcon
+}
+
+export const SUPPORT_AREAS: SupportArea[] = [
+  {
+    slug: "mental-health-conditions",
+    title: "Mental Health Conditions",
+    summary:
+      "Building confidence, independence and meaningful recovery, shaped around each person's strengths and goals.",
+    description:
+      "Supporting people living with mental health conditions to build confidence, regain independence and achieve meaningful recovery. Our personalised support is designed around each person's strengths, goals and aspirations, helping them live fulfilling lives within their community.",
+    group: "who-we-support",
+    icon: Brain,
+  },
+  {
+    slug: "learning-disabilities",
+    title: "Learning Disabilities",
+    summary:
+      "Developing practical life skills, informed choices and independence through person-centred support.",
+    description:
+      "Empowering people with learning disabilities to develop practical life skills, make informed choices and live as independently as possible. We provide person-centred support that encourages confidence, inclusion and personal growth.",
+    group: "who-we-support",
+    icon: Puzzle,
+  },
+  {
+    slug: "autism",
+    title: "Autism",
+    summary:
+      "Autism-informed support built around each person's communication style, sensory needs and routines.",
+    description:
+      "Providing tailored, autism-informed support that recognises every person's unique communication style, sensory needs and routines. We work alongside individuals to promote independence, reduce anxiety and help them achieve their personal goals.",
+    group: "who-we-support",
+    icon: HeartPulse,
+  },
+  {
+    slug: "dual-diagnosis",
+    title: "Dual Diagnosis",
+    summary:
+      "Coordinated, recovery-focused support for co-occurring mental health and substance misuse needs.",
+    description:
+      "Supporting individuals living with both mental health conditions and substance misuse through coordinated, recovery-focused support. We work collaboratively with healthcare professionals and community services to promote stability, wellbeing and long-term recovery.",
+    group: "who-we-support",
+    icon: Activity,
+  },
+  {
+    slug: "complex-behaviours",
+    title: "Complex Behaviours",
+    summary:
+      "Compassionate Positive Behaviour Support that reduces restrictive practices and promotes positive outcomes.",
+    description:
+      "Delivering compassionate Positive Behaviour Support for people whose behaviours may challenge. We focus on understanding the reasons behind behaviour, reducing restrictive practices and promoting safer, more positive outcomes for everyone involved.",
+    group: "who-we-support",
+    icon: Users,
+  },
+  {
+    slug: "hospital-discharge",
+    title: "Hospital Discharge",
+    summary:
+      "Structured transition support to move safely from hospital back into the community.",
+    description:
+      "Providing structured transition support to help people move safely from hospital back into the community, reducing the risk of readmission and promoting sustainable recovery.",
+    group: "home-care",
+    icon: Home,
+  },
+  {
+    slug: "community-outreach",
+    title: "Community Outreach",
+    summary:
+      "Flexible one-to-one support at home and in the community to maintain independence.",
+    description:
+      "Flexible one-to-one support within people's own homes and local communities, helping them maintain independence, access services and participate in everyday life.",
+    group: "home-care",
+    icon: MapPin,
+  },
+  {
+    slug: "acquired-brain-injury",
+    title: "Acquired Brain Injury",
+    summary:
+      "Rehabilitation-focused support to rebuild confidence and independence after brain injury.",
+    description:
+      "Supporting individuals following brain injury to rebuild confidence, develop daily living skills and maximise independence through personalised rehabilitation-focused support.",
+    group: "home-care",
+    icon: Repeat,
+  },
+  {
+    slug: "physical-disabilities",
+    title: "Physical Disabilities",
+    summary:
+      "Practical, person-centred support for independent living with choice, dignity and control.",
+    description:
+      "Providing practical, person-centred support that enables people with physical disabilities to live independently while maintaining choice, dignity and control over their lives.",
+    group: "home-care",
+    icon: HandHeart,
+  },
+  {
+    slug: "forensic-mental-health",
+    title: "Forensic Mental Health",
+    summary:
+      "Structured support to transition from secure or forensic services into the community.",
+    description:
+      "Supporting individuals transitioning from secure or forensic mental health services into the community through structured risk management, recovery planning and positive community integration.",
+    group: "home-care",
+    icon: ShieldCheck,
   },
 ]
 
@@ -412,8 +533,7 @@ export const NEWS: NewsPost[] = [
       "We're delighted to introduce the dedicated support workers joining Gella Care this season, each bringing compassion and expertise.",
     date: "12 May 2026",
     category: "Our Team",
-    image:
-      "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=900&q=80",
+    image: referralsImg,
   },
   {
     slug: "mental-health-awareness-week",
@@ -422,8 +542,7 @@ export const NEWS: NewsPost[] = [
       "This week our teams came together to champion recovery-focused care and break down the stigma around mental health.",
     date: "5 May 2026",
     category: "Community",
-    image:
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80",
+    image: complexMentalHealthImg,
   },
   {
     slug: "rated-good-cqc",
@@ -432,13 +551,10 @@ export const NEWS: NewsPost[] = [
       "As a CQC registered provider, we remain committed to safe, effective and person-centred care across everything we do.",
     date: "21 April 2026",
     category: "Quality",
-    image:
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80",
+    image: whoWeHelpImg,
   },
 ]
 
-export const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80"
+export const HERO_IMAGE = mainImg
 
-export const TESTIMONIAL_IMAGE =
-  "https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80"
+export const TESTIMONIAL_IMAGE = complexMentalHealthImg

@@ -10,6 +10,8 @@ import { Textarea } from "@/components/ui/textarea"
 
 export function Referrals() {
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   return (
     <>
@@ -42,7 +44,7 @@ export function Referrals() {
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
                     <Phone className="h-5 w-5" />
                   </span>
-                  {CONTACT.phone}
+                  {CONTACT.phonesDisplay}
                 </a>
                 <a
                   href={CONTACT.emailHref}
@@ -86,9 +88,31 @@ export function Referrals() {
             ) : (
               <form
                 className="space-y-5"
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault()
-                  setSubmitted(true)
+                  const form = e.currentTarget
+                  setError(null)
+                  setSending(true)
+                  try {
+                    const data = new FormData(form)
+                    data.append("formType", "referral")
+                    const res = await fetch("/send.php", {
+                      method: "POST",
+                      body: data,
+                    })
+                    const json = await res.json()
+                    if (!res.ok || !json.ok) {
+                      throw new Error(json.error || "Failed to send")
+                    }
+                    setSubmitted(true)
+                    form.reset()
+                  } catch {
+                    setError(
+                      "Sorry, we couldn't send your referral. Please try again, or email us directly at admin@gellacareservices.net.",
+                    )
+                  } finally {
+                    setSending(false)
+                  }
                 }}
               >
                 <h2 className="text-xl font-bold">Referral Form</h2>
@@ -96,19 +120,36 @@ export function Referrals() {
                   Fields marked with * are required.
                 </p>
 
+                {/* Honeypot — hidden from people, catches bots */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field id="yourName" label="Your name *">
-                    <Input id="yourName" required placeholder="Jane Doe" />
+                    <Input
+                      id="yourName"
+                      name="your_name"
+                      required
+                      placeholder="Jane Doe"
+                    />
                   </Field>
                   <Field id="role" label="Your role">
                     <Input
                       id="role"
+                      name="role"
                       placeholder="e.g. Social Worker, Family Member"
                     />
                   </Field>
                   <Field id="email" label="Email *">
                     <Input
                       id="email"
+                      name="email"
                       type="email"
                       required
                       placeholder="you@example.com"
@@ -117,17 +158,23 @@ export function Referrals() {
                   <Field id="phone" label="Phone *">
                     <Input
                       id="phone"
+                      name="phone"
                       type="tel"
                       required
                       placeholder="01234 567 890"
                     />
                   </Field>
                   <Field id="personName" label="Name of person referred">
-                    <Input id="personName" placeholder="Full name" />
+                    <Input
+                      id="personName"
+                      name="person_name"
+                      placeholder="Full name"
+                    />
                   </Field>
                   <Field id="service" label="Service required">
                     <select
                       id="service"
+                      name="service"
                       className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                       defaultValue=""
                     >
@@ -145,6 +192,7 @@ export function Referrals() {
                 <Field id="details" label="Tell us about the support needed *">
                   <Textarea
                     id="details"
+                    name="details"
                     required
                     rows={5}
                     placeholder="A brief overview of needs, current situation and any urgency…"
@@ -154,6 +202,7 @@ export function Referrals() {
                 <label className="flex items-start gap-2 text-sm text-brand-ink">
                   <input
                     type="checkbox"
+                    name="consent"
                     required
                     className="mt-1 h-4 w-4 rounded border-input accent-brand-green"
                   />
@@ -163,8 +212,19 @@ export function Referrals() {
                   </span>
                 </label>
 
-                <Button type="submit" size="lg" className="h-12 w-full">
-                  Submit Referral
+                {error && (
+                  <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {error}
+                  </p>
+                )}
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="h-12 w-full"
+                  disabled={sending}
+                >
+                  {sending ? "Sending…" : "Submit Referral"}
                 </Button>
               </form>
             )}

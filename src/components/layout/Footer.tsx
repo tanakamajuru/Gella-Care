@@ -2,7 +2,7 @@ import { Link } from "react-router-dom"
 import { Phone, Mail, MapPin } from "lucide-react"
 import { CONTACT, NAV } from "@/lib/site"
 import { Button } from "@/components/ui/button"
-import { LogoMark } from "@/components/shared/Logo"
+import logoUrl from "@/assets/gella martin hd - Copy.jpg.jpeg"
 
 export function Footer() {
   return (
@@ -13,7 +13,7 @@ export function Footer() {
           <FooterContact
             icon={<Phone className="h-5 w-5" />}
             title="Call Us"
-            lines={[CONTACT.phone, CONTACT.hours]}
+            lines={[CONTACT.phonesDisplay, CONTACT.hours]}
             href={CONTACT.phoneHref}
           />
           <FooterContact
@@ -39,19 +39,13 @@ export function Footer() {
       <div className="bg-brand-navy-deep text-white/80">
         <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white">
-                <LogoMark className="h-8 w-8" />
-              </span>
-              <div className="leading-tight">
-                <p className="font-heading text-lg font-extrabold text-white">
-                  GELLA
-                </p>
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-brand-green">
-                  Care Services
-                </p>
-              </div>
-            </div>
+            <Link to="/" className="inline-flex rounded-xl bg-white p-2.5">
+              <img
+                src={logoUrl}
+                alt="Gella Care Supported Living Services"
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/70">
               Compassionate, person-centred care helping people with mental
               health needs live safely, independently and well.
@@ -79,14 +73,9 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
-                <span className="flex flex-col">
-                  <a href={CONTACT.phoneHref} className="hover:text-white">
-                    {CONTACT.phone}
-                  </a>
-                  <a href={CONTACT.phone2Href} className="hover:text-white">
-                    {CONTACT.phone2}
-                  </a>
-                </span>
+                <a href={CONTACT.phoneHref} className="hover:text-white">
+                  {CONTACT.phonesDisplay}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />

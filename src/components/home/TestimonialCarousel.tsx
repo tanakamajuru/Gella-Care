@@ -55,6 +55,8 @@ export function TestimonialCarousel() {
           <img
             src={TESTIMONIAL_IMAGE}
             alt="A family supported by Gella Care"
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         </div>

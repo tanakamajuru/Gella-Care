@@ -32,7 +32,7 @@ export function CtaBand({
             >
               <a href={CONTACT.phoneHref}>
                 <Phone className="h-4 w-4" />
-                {CONTACT.phone}
+                {CONTACT.phonesDisplay}
               </a>
             </Button>
           </div>

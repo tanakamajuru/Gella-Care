@@ -13,9 +13,9 @@ export function SupportSection() {
   return (
     <section className="bg-brand-cream py-16 sm:py-20">
       <div className="container-page">
-        <div className="grid gap-10 rounded-3xl border border-border bg-white p-8 shadow-sm lg:grid-cols-2 lg:gap-0 lg:p-0">
+        <div className="grid gap-10 rounded-3xl border border-border bg-white p-8 shadow-sm md:grid-cols-[1fr_1px_1fr] md:gap-0 md:p-0">
           {/* Who We Support */}
-          <div className="lg:p-10">
+          <div className="md:p-10">
             <div className="flex items-start gap-4">
               <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-green-soft text-brand-green sm:flex">
                 <Users className="h-7 w-7" />
@@ -28,7 +28,7 @@ export function SupportSection() {
               </div>
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               <ul className="space-y-3">
                 {SUPPORT_AREAS_LEFT.map((a) => (
                   <ChecklistItem key={a} label={a} />
@@ -52,17 +52,17 @@ export function SupportSection() {
           </div>
 
           {/* Divider */}
-          <div className="hidden w-px bg-border lg:block" />
+          <div className="hidden w-px bg-border md:block" />
 
           {/* Mental Health */}
-          <div className="lg:p-10">
+          <div className="md:p-10">
             <h2 className="text-2xl font-bold">Mental Health Support</h2>
             <p className="mt-2 text-sm leading-relaxed text-brand-ink">
               Our support is recovery-focused, helping people to build
               confidence, stability and independence.
             </p>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               {MENTAL_HEALTH_FEATURES.map((f) => (
                 <IconFeatureItem key={f.label} label={f.label} icon={f.icon} />
               ))}

@@ -33,16 +33,18 @@ export function ServiceCard({ service }: { service: Service }) {
         c.ring,
       )}
     >
-      <div className="relative h-44 overflow-hidden">
-        <img
-          src={service.image}
-          alt={service.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+      <div className="relative h-44">
+        <div className="h-full overflow-hidden">
+          <img
+            src={service.image}
+            alt={service.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
         <span
           className={cn(
-            "absolute -bottom-6 left-6 flex h-14 w-14 items-center justify-center rounded-full shadow-lg ring-4 ring-card",
+            "absolute -bottom-6 left-6 z-10 flex h-14 w-14 items-center justify-center rounded-full shadow-lg ring-4 ring-card",
             c.badge,
           )}
         >

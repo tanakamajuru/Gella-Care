@@ -11,7 +11,7 @@ const DETAILS = [
   {
     icon: Phone,
     title: "Call Us",
-    value: `${CONTACT.phone} / ${CONTACT.phone2}`,
+    value: CONTACT.phonesDisplay,
     href: CONTACT.phoneHref,
   },
   { icon: Mail, title: "Email Us", value: CONTACT.email, href: CONTACT.emailHref },
@@ -21,6 +21,8 @@ const DETAILS = [
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   return (
     <>
@@ -83,21 +85,55 @@ export function Contact() {
             ) : (
               <form
                 className="space-y-5"
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault()
-                  setSubmitted(true)
+                  const form = e.currentTarget
+                  setError(null)
+                  setSending(true)
+                  try {
+                    const data = new FormData(form)
+                    data.append("formType", "contact")
+                    const res = await fetch("/send.php", {
+                      method: "POST",
+                      body: data,
+                    })
+                    const json = await res.json()
+                    if (!res.ok || !json.ok) {
+                      throw new Error(json.error || "Failed to send")
+                    }
+                    setSubmitted(true)
+                    form.reset()
+                  } catch {
+                    setError(
+                      "Sorry, your message couldn't be sent. Please try again, or email us directly at admin@gellacareservices.net.",
+                    )
+                  } finally {
+                    setSending(false)
+                  }
                 }}
               >
                 <h2 className="text-xl font-bold">Send Us a Message</h2>
+
+                {/* Honeypot — hidden from people, catches bots */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="name">Name *</Label>
-                    <Input id="name" required placeholder="Jane Doe" />
+                    <Input id="name" name="name" required placeholder="Jane Doe" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="cemail">Email *</Label>
                     <Input
                       id="cemail"
+                      name="email"
                       type="email"
                       required
                       placeholder="you@example.com"
@@ -105,20 +141,37 @@ export function Contact() {
                   </div>
                   <div className="space-y-2 sm:col-span-2">
                     <Label htmlFor="subject">Subject</Label>
-                    <Input id="subject" placeholder="How can we help?" />
+                    <Input
+                      id="subject"
+                      name="subject"
+                      placeholder="How can we help?"
+                    />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Message *</Label>
                   <Textarea
                     id="message"
+                    name="message"
                     required
                     rows={5}
                     placeholder="Write your message here…"
                   />
                 </div>
-                <Button type="submit" size="lg" className="h-12 w-full">
-                  Send Message
+
+                {error && (
+                  <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {error}
+                  </p>
+                )}
+
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="h-12 w-full"
+                  disabled={sending}
+                >
+                  {sending ? "Sending…" : "Send Message"}
                 </Button>
               </form>
             )}

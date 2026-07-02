@@ -1,69 +1,13 @@
-import {
-  Brain,
-  Puzzle,
-  HeartPulse,
-  Activity,
-  Users,
-  CloudRain,
-  Repeat,
-  HandHeart,
-} from "lucide-react"
-import { MENTAL_HEALTH_FEATURES } from "@/lib/site"
+import { Link } from "react-router-dom"
+import { ArrowRight } from "lucide-react"
+import { SUPPORT_AREAS, MENTAL_HEALTH_FEATURES } from "@/lib/site"
+import mentalHealthImg from "@/assets/complex mental health.jpg"
 import { PageHero } from "@/components/shared/PageHero"
 import { SectionHeading } from "@/components/shared/SectionHeading"
 import { IconFeatureItem } from "@/components/shared/IconFeatureItem"
 import { CtaBand } from "@/components/shared/CtaBand"
 
-const AREAS = [
-  {
-    id: "mental-health-conditions",
-    icon: Brain,
-    title: "Mental health conditions",
-    text: "Support for people living with a wide range of mental health needs.",
-  },
-  {
-    id: "learning-disabilities",
-    icon: Puzzle,
-    title: "Learning disabilities",
-    text: "Tailored support to build independence and daily living skills.",
-  },
-  {
-    id: "autism",
-    icon: HeartPulse,
-    title: "Autism",
-    text: "Understanding, structured support shaped around each person.",
-  },
-  {
-    id: "dual-diagnosis",
-    icon: Activity,
-    title: "Dual diagnosis",
-    text: "Coordinated support for co-occurring mental health and other needs.",
-  },
-  {
-    id: "complex-behaviours",
-    icon: Users,
-    title: "Complex behaviours",
-    text: "Positive behaviour support delivered safely and with dignity.",
-  },
-  {
-    id: "anxiety-and-depression",
-    icon: CloudRain,
-    title: "Anxiety & depression",
-    text: "Compassionate help to manage anxiety, low mood and build resilience.",
-  },
-  {
-    id: "social-isolation",
-    icon: Repeat,
-    title: "Social isolation",
-    text: "Reconnecting people with their community and reducing loneliness.",
-  },
-  {
-    id: "and-more",
-    icon: HandHeart,
-    title: "And more",
-    text: "People leaving hospital, complex emotional needs and more — talk to us.",
-  },
-]
+const AREAS = SUPPORT_AREAS.filter((a) => a.group === "who-we-support")
 
 export function WhoWeSupport() {
   return (
@@ -79,22 +23,29 @@ export function WhoWeSupport() {
           title="The People We Support"
           subtitle="Everyone is different. We take the time to understand each person and shape support around their strengths, goals and needs."
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {AREAS.map(({ id, icon: Icon, title, text }) => (
-            <div
-              key={title}
-              id={id}
-              className="scroll-mt-28 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green-soft text-brand-green">
-                <Icon className="h-6 w-6" />
-              </span>
-              <h3 className="mt-4 text-base font-bold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-brand-ink">
-                {text}
-              </p>
-            </div>
-          ))}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {AREAS.map((area) => {
+            const Icon = area.icon
+            return (
+              <Link
+                key={area.slug}
+                to={`/who-we-support/${area.slug}`}
+                className="group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green-soft text-brand-green">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 text-base font-bold">{area.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-ink">
+                  {area.summary}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green">
+                  Read more
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            )
+          })}
         </div>
       </section>
 
@@ -116,8 +67,10 @@ export function WhoWeSupport() {
           </div>
           <div className="overflow-hidden rounded-3xl shadow-xl">
             <img
-              src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=80"
+              src={mentalHealthImg}
               alt="A calm, supportive conversation"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>

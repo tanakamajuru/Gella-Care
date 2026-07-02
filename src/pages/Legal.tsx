@@ -73,7 +73,7 @@ export function Legal({ kind }: { kind: "privacy" | "terms" }) {
           <div className="rounded-2xl bg-brand-cream p-6 text-sm text-brand-ink">
             <p className="font-semibold text-brand-navy">Contact us</p>
             <p className="mt-2">
-              {CONTACT.email} · {CONTACT.phone}
+              {CONTACT.email} · {CONTACT.phonesDisplay}
             </p>
           </div>
         </div>

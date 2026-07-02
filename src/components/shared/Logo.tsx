@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { cn } from "@/lib/utils"
+import logoUrl from "@/assets/gella martin hd - Copy.jpg.jpeg"
 
 export function Logo({
   className,
@@ -11,25 +12,17 @@ export function Logo({
   return (
     <Link
       to="/"
-      className={cn("flex items-center gap-3 group", className)}
-      aria-label="Gella Care Services — home"
+      className={cn("flex items-center group", className)}
+      aria-label="Gella Care Supported Living Services — home"
     >
-      <LogoMark className="h-11 w-11 shrink-0" />
-      <span className="flex flex-col leading-none">
-        <span className="flex items-baseline gap-1.5">
-          <span className="font-heading text-2xl font-extrabold tracking-tight text-brand-navy">
-            GELLA
-          </span>
-        </span>
-        <span className="font-heading text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-brand-green">
-          Care Services
-        </span>
-        {showTagline && (
-          <span className="mt-0.5 hidden text-[0.62rem] italic text-brand-ink/70 sm:block">
-            People at the heart of everything we do
-          </span>
+      <img
+        src={logoUrl}
+        alt="Gella Care Supported Living Services"
+        className={cn(
+          "w-auto object-contain",
+          showTagline ? "h-12 sm:h-14" : "h-11",
         )}
-      </span>
+      />
     </Link>
   )
 }

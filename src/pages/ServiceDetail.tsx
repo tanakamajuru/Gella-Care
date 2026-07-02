@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from "react-router-dom"
 import { ArrowRight, Check, Phone } from "lucide-react"
-import { SERVICES, CONTACT } from "@/lib/site"
+import { SERVICES, SUPPORT_AREAS, CONTACT } from "@/lib/site"
 import { PageHero } from "@/components/shared/PageHero"
 import { Button } from "@/components/ui/button"
 import { ChecklistItem } from "@/components/shared/ChecklistItem"
@@ -25,6 +25,7 @@ export function ServiceDetail() {
 
   const accent = ACCENT[service.color]
   const others = SERVICES.filter((s) => s.slug !== service.slug)
+  const homeCareAreas = SUPPORT_AREAS.filter((a) => a.group === "home-care")
 
   return (
     <>
@@ -40,6 +41,8 @@ export function ServiceDetail() {
             <img
               src={service.image}
               alt={service.title}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
@@ -124,6 +127,43 @@ export function ServiceDetail() {
           </div>
         </div>
       </section>
+
+      {/* Home Care specialist support areas */}
+      {service.slug === "home-care" && (
+        <section className="container-page pb-4">
+          <h2 className="text-center text-2xl font-bold sm:text-3xl">
+            Specialist Support We Provide
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-brand-ink">
+            Alongside everyday home care, we offer specialist, person-centred
+            support for a range of needs.
+          </p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {homeCareAreas.map((a) => {
+              const AIcon = a.icon
+              return (
+                <Link
+                  key={a.slug}
+                  to={`/who-we-support/${a.slug}`}
+                  className="group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green-soft text-brand-green">
+                    <AIcon className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold">{a.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-ink">
+                    {a.summary}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-green">
+                    Read more
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Other services */}
       <section className="bg-brand-cream py-16 sm:py-20">

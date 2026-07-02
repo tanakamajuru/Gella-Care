@@ -5,6 +5,7 @@ import { About } from "@/pages/About"
 import { Services } from "@/pages/Services"
 import { ServiceDetail } from "@/pages/ServiceDetail"
 import { WhoWeSupport } from "@/pages/WhoWeSupport"
+import { SupportAreaDetail } from "@/pages/SupportAreaDetail"
 import { Referrals } from "@/pages/Referrals"
 import { News } from "@/pages/News"
 import { NewsDetail } from "@/pages/NewsDetail"
@@ -22,6 +23,7 @@ function App() {
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="who-we-support" element={<WhoWeSupport />} />
+          <Route path="who-we-support/:slug" element={<SupportAreaDetail />} />
           <Route path="referrals" element={<Referrals />} />
           <Route path="news" element={<News />} />
           <Route path="news/:slug" element={<NewsDetail />} />

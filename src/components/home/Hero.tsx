@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { Phone, Mail, UserPlus, Star, ShieldCheck } from "lucide-react"
+import { Phone, Mail, UserPlus, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { TRUST_BADGES, HERO_IMAGE, CONTACT } from "@/lib/site"
 
@@ -70,27 +70,24 @@ export function Hero() {
           <div className="overflow-hidden rounded-3xl shadow-2xl">
             <img
               src={HERO_IMAGE}
-              alt="A Gella Care support worker smiling with a person they support"
-              className="h-[360px] w-full object-cover sm:h-[440px]"
+              alt="The Gella Care Services team — compassion, support and independence"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full"
             />
           </div>
 
-          <div className="absolute -bottom-5 right-4 w-52 rounded-2xl bg-brand-navy p-4 text-white shadow-xl sm:right-6">
+          <div className="absolute bottom-4 right-3 w-40 rounded-xl bg-brand-navy p-3 text-white shadow-xl sm:right-5">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-brand-green" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-brand-green" />
               <div className="leading-tight">
-                <p className="text-sm font-semibold">CQC Registered</p>
-                <p className="text-[0.7rem] text-white/70">
+                <p className="text-xs font-semibold">CQC Registered</p>
+                <p className="text-[0.6rem] text-white/70">
                   {CONTACT.cqcNumber}
                 </p>
               </div>
             </div>
-            <div className="mt-2 flex gap-0.5 text-yellow-400">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-current" />
-              ))}
-            </div>
-            <p className="mt-1.5 text-sm font-semibold leading-snug">
+            <p className="mt-1 text-xs font-semibold leading-snug">
               Quality care you can trust.
             </p>
           </div>

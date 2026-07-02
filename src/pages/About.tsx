@@ -1,4 +1,5 @@
 import { Heart, Target, Eye, ShieldCheck, Users, Sparkles } from "lucide-react"
+import aboutImg from "@/assets/who we help.jpg"
 import { PageHero } from "@/components/shared/PageHero"
 import { SectionHeading } from "@/components/shared/SectionHeading"
 import { ChecklistItem } from "@/components/shared/ChecklistItem"
@@ -48,8 +49,10 @@ export function About() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div className="overflow-hidden rounded-3xl shadow-xl">
             <img
-              src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80"
+              src={aboutImg}
               alt="A Gella Care team member supporting a client"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>

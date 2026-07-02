@@ -82,7 +82,7 @@ export function Navbar() {
               href={CONTACT.phoneHref}
               className="block text-lg font-bold text-brand-navy hover:text-brand-green"
             >
-              {CONTACT.phone}
+              {CONTACT.phonesDisplay}
             </a>
             <p className="text-[0.68rem] text-brand-ink/80">{CONTACT.hours}</p>
           </div>
@@ -139,7 +139,7 @@ function NavDropdown({ item }: { item: NavItem }) {
         <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
       </NavLink>
       <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <div className="overflow-hidden rounded-xl border border-border bg-white p-2 shadow-xl">
+        <div className="overflow-hidden whitespace-normal rounded-xl border border-border bg-white p-2 shadow-xl">
           {item.children!.map((child) => (
             <Link
               key={child.href}
@@ -221,7 +221,7 @@ function MobileMenu() {
           href={CONTACT.phoneHref}
           className="mt-1 block text-xl font-bold text-brand-navy"
         >
-          {CONTACT.phone}
+          {CONTACT.phonesDisplay}
         </a>
         <p className="text-xs text-brand-ink">{CONTACT.hours}</p>
         <Button asChild className="mt-4 h-11 w-full">
